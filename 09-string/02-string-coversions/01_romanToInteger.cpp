@@ -18,7 +18,7 @@ int romanValues(char ch) {
     return 0;
 }
 
-int romanToInt(const string& s) {
+int romanToInt1(const string& s) {
     int n = s.size();
     int result = 0;
 
@@ -42,7 +42,7 @@ int main() {
     string s;
     cin >> s;
 
-    cout << romanToInt(s) << endl;
+    cout << romanToInt1(s) << endl;
 
     return 0;
 }
@@ -51,7 +51,7 @@ int main() {
 
 // approach 2
 
-int romanToInt(string s){
+int romanToInt2(string s){
     unordered_map<char, int> romanValues = {
             {'I', 1},
             {'V', 5},
@@ -84,53 +84,8 @@ int main(){
     string s;
     cin >> s;
 
-    cout << romanToInt(s) << endl;
+    cout << romanToInt2(s) << endl;
 
     return 0;
 }
 
-
-// approach 3
-
-int getValue(char ch) {
-    if (ch == 'I') return 1;
-    if (ch == 'V') return 5;
-    if (ch == 'X') return 10;
-    if (ch == 'L') return 50;
-    if (ch == 'C') return 100;
-    if (ch == 'D') return 500;
-    if (ch == 'M') return 1000;
-
-    return 0;
-}
-
-int romanToInt(const string& s) {
-    int n = s.size();
-    int result = 0;
-
-    for (int i = 0; i < n; i++) {
-        int current = getValue(s[i]);
-        int next = getValue(s[i + 1]);
-
-        if (i + 1 < n && current < next) {
-            result -= current;
-        }
-        else {
-            result += current;
-        }
-    }
-
-    return result;
-}
-
-int main() {
-    string s;
-
-    cin >> s;
-
-    cout << romanToInt(s) << endl;
-
-    return 0;
-}
-
-// 
